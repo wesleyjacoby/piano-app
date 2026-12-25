@@ -128,7 +128,7 @@ export function lessonScreen(root, lesson, { back, done }) {
             last ? 'Finish lesson' : 'Next', icon('next')))),
       el('section', { className: 'side' },
         el('p', { className: 'say', role: 'status', textContent: prompt() }),
-        el('div', { className: 'music' }, stavePreview(timed(s.notes), { beats: Infinity, current, bars: true, letters: s.kind !== 'play', align: 'xMidYMid' })),
+        el('div', { className: 'music' }, stavePreview(timed(s.notes), { beats: Infinity, current, bars: true, letters: s.kind !== 'play', counts: lesson.count, align: 'xMidYMid' })),
         keyboard(marked),
         el('div', { className: 'tools' },
           s.kind === 'hear' || s.kind === 'see' ? el('button', { onclick: hear }, 'Hear it') : null,

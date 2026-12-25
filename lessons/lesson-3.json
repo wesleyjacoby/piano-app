@@ -1,0 +1,247 @@
+{
+ "id": "lesson-3",
+ "title": "Half-beat notes",
+ "summary": "Two notes in one beat",
+ "song": "hot-cross-buns",
+ "count": true,
+ "steps": [
+  {
+   "kind": "see",
+   "title": "Two in one beat",
+   "text": "A note with a flag on its stem lasts half a beat. It is called a quaver, or eighth note. Two of them fit into one beat, and are usually joined by a thick line across their stems.",
+   "another": "Keep your count at the same speed. Where you played one note on a count, you now play two: one on the number and one on \"and\".",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Count with \"and\"",
+   "text": "Say \"1 and 2 and 3 and 4 and\", evenly. Press Hear it: there is one note for every word. The count is written under the letters, with & for \"and\".",
+   "another": "Say the words of the song: one a pen-ny, two a pen-ny. Each syllable is one note.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Four Cs",
+   "text": "Play C four times with your thumb, counting \"1 and 2 and\". Lift a little between notes so each one sounds.",
+   "another": "Say \"one a pen-ny\" and tap the key once for each part.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Four Ds",
+   "text": "Now the same on D with your index finger, counting \"3 and 4 and\".",
+   "another": "Say \"two a pen-ny\" and tap D once for each part.",
+   "notes": [
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Join the bar",
+   "text": "This is bar 3 of Hot Cross Buns: four Cs, then four Ds. Start slowly, so the notes stay even.",
+   "another": "One a penny, two a penny. Thumb for the first half, index finger for the second.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "Finish the song",
+   "text": "Play bars 3 and 4 without the marks. After the quick notes, bar 4 is the tune you already know.",
+   "another": "Eight quick notes, then short, short, long.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 0.5,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  }
+ ]
+}

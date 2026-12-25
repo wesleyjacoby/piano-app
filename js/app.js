@@ -83,7 +83,7 @@ function after(lesson) {
       el('div', { className: 'foot' }, el('button', { textContent: 'Back to Home', onclick: home }))],
     el('section', { className: 'side middle' },
       ...[next ? item('Next lesson', next.title, () => learn(next, home)) : null,
-        song ? item(`Play all of ${song.title}`, 'Has some quicker notes. No time limit.', () => practise(song, home)) : null,
+        song ? item(`Play all of ${song.title}`, next ? 'Has some quicker notes. No time limit.' : 'You know all of its notes now. No time limit.', () => practise(song, home)) : null,
         item('Do it again', lesson.title, () => learn(lesson, home))].filter(Boolean)));
 }
 
