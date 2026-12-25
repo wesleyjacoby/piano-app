@@ -4,9 +4,10 @@ import * as progress from './progress.js';
 import { playScreen } from './play.js';
 import { el, icon } from './dom.js';
 import { stavePreview } from './display/stave.js';
+import { loadLessons, lessonScreen, timed } from './lesson.js';
 
 const app = document.getElementById('app');
-let songs = [], player = null, cleanup = null;
+let songs = [], lessons = [], player = null, cleanup = null;
 
 function show(...nodes) { cleanup?.(); cleanup = null; app.replaceChildren(...nodes); window.scrollTo(0, 0); }
 const split = (panel, side) => show(el('div', { className: 'split' }, el('section', { className: 'panel' }, ...panel), side));
@@ -59,21 +60,65 @@ function profiles(mode = null) {
     el('section', { className: 'side middle' }, ...side.filter(Boolean)));
 }
 
+const nextLesson = () => lessons.find(l => !progress.lessonsDone(player).includes(l.id));
+
+function learn(lesson, back) {
+  show();
+  cleanup = lessonScreen(app, lesson, {
+    back,
+    // Skipping the last step leaves the lesson unfinished.
+    done: finished => {
+      if (!finished) { back(); return; }
+      progress.lessonDone(player, lesson.id);
+      after(lesson);
+    }
+  });
+}
+
+function after(lesson) {
+  const song = songs.find(s => s.id === lesson.song), next = nextLesson();
+  split(
+    [el('div', { className: 'lead' }, el('h1', { textContent: 'Lesson done' })),
+      el('p', { className: 'sub', textContent: `You finished “${lesson.title}”.` }),
+      el('div', { className: 'foot' }, el('button', { textContent: 'Back to Home', onclick: home }))],
+    el('section', { className: 'side middle' },
+      ...[next ? item('Next lesson', next.title, () => learn(next, home)) : null,
+        song ? item(`Play all of ${song.title}`, 'Has some quicker notes. No time limit.', () => practise(song, home)) : null,
+        item('Do it again', lesson.title, () => learn(lesson, home))].filter(Boolean)));
+}
+
+function lessonList() {
+  const done = progress.lessonsDone(player);
+  split(
+    [el('div', { className: 'top' }, el('button', { textContent: 'Back', onclick: home })),
+      el('div', { className: 'lead' }, el('h1', { textContent: 'Lessons' })),
+      el('p', { className: 'sub', textContent: `${done.length} of ${lessons.length} done.` }),
+      el('div', { className: 'foot' })],
+    el('section', { className: 'side' }, ...lessons.map((l, i) =>
+      item(`${i + 1}. ${l.title}`, done.includes(l.id) ? 'Done' : l.summary, () => learn(l, lessonList)))));
+}
+
+// Home leads with the next lesson, then with the last song played.
 function home() {
   const recent = progress.recent(player).map(id => songs.find(s => s.id === id)).filter(Boolean);
-  const current = recent[0] ?? byLevel()[0], review = recent[1];
+  const lesson = nextLesson();
+  const current = lesson ? null : recent[0] ?? byLevel()[0];
+  const review = lesson ? recent[0] : recent[1];
+  // The picture is the real opening notes.
+  const picture = lesson ? timed(lesson.steps.at(-1).notes) : current;
   split(
     [el('div', { className: 'top' }, el('span', { textContent: player })),
-      el('div', { className: 'lead' }, el('h1', { textContent: current.title })),
-      el('p', { className: 'sub', textContent: songNote(current) }),
-      el('div', { className: 'stave' }, stavePreview(current)),
-      el('div', { className: 'foot' }, el('button', { className: 'go', onclick: () => practise(current, home) },
-        icon('play'), recent.length ? 'Continue' : 'Start'))],
+      el('div', { className: 'lead' }, el('h1', { textContent: lesson ? lesson.title : current.title })),
+      el('p', { className: 'sub', textContent: lesson ? `Lesson ${lessons.indexOf(lesson) + 1} of ${lessons.length} · ${lesson.summary}` : songNote(current) }),
+      el('div', { className: 'stave' }, stavePreview(picture)),
+      el('div', { className: 'foot' }, el('button', { className: 'go', onclick: () => lesson ? learn(lesson, home) : practise(current, home) },
+        icon('play'), lesson ? 'Start lesson' : recent.length ? 'Continue' : 'Start'))],
     el('section', { className: 'side' },
       el('h2', { textContent: 'Today' }),
-      review ? item('Review', review.title, () => practise(review, home)) : null,
-      item('Songs', `${songs.length} ready, or import one`, () => library()),
-      item('Switch player', `Playing as ${player}`, () => profiles())));
+      ...[review ? item('Review', review.title, () => practise(review, home)) : null,
+        item('Lessons', `${progress.lessonsDone(player).length} of ${lessons.length} done`, lessonList),
+        item('Songs', `${songs.length} ready, or import one`, () => library()),
+        item('Switch player', `Playing as ${player}`, () => profiles())].filter(Boolean)));
 }
 
 function library(message = '') {
@@ -95,6 +140,6 @@ function library(message = '') {
     el('section', { className: 'side' }, ...byLevel().map(s => item(s.title, songNote(s), () => practise(s, () => library())))));
 }
 
-songs = await loadLibrary();
+[songs, lessons] = await Promise.all([loadLibrary(), loadLessons()]);
 profiles();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

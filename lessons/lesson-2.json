@@ -1,0 +1,176 @@
+{
+ "id": "lesson-2",
+ "title": "One beat and two beats",
+ "summary": "Counting, the stave, and Hot Cross Buns",
+ "song": "hot-cross-buns",
+ "steps": [
+  {
+   "kind": "see",
+   "title": "The stave",
+   "text": "Music is written on five lines called a stave. The curly sign at the start is the treble clef, used here for your right hand. E sits on the bottom line. D hangs just under it. C has a short line of its own, below.",
+   "another": "Higher on the page means higher on the keyboard, to the right. Read from left to right, like words.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "see",
+   "title": "How long a note lasts",
+   "text": "A beat is a steady count, like a clock ticking. A filled note with a stem lasts one beat. It is called a crotchet, or quarter note. A hollow note with a stem lasts two beats: a minim, or half note.",
+   "another": "Filled means short: say one count. Hollow means longer: keep the key down and say two counts.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Count along",
+   "text": "A bar is a small group of beats between upright lines. These bars have four beats each. Count 1, 2, 3, 4: E on 1, D on 2, then hold C for 3 and 4.",
+   "another": "Say short, short, long. The long one is twice as long as each short one.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bar 1",
+   "text": "These are the first notes of Hot Cross Buns. Hold the last one while you count two.",
+   "another": "Say the words as you play: hot, cross, buns. Buns is the long one.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bar 2",
+   "text": "Bar 2 is the same as bar 1. Music often repeats, so you have less to learn.",
+   "another": "Hot, cross, buns, once more.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "Join them",
+   "text": "Play bars 1 and 2 without the marks. Read the notes from the stave. There is no rush.",
+   "another": "Look for the shape: two filled notes going down, then a hollow one. Then the same again.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    }
+   ]
+  }
+ ]
+}

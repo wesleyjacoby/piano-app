@@ -1,0 +1,127 @@
+{
+ "id": "lesson-1",
+ "title": "Find C, D and E",
+ "summary": "Your right hand and three keys",
+ "steps": [
+  {
+   "kind": "see",
+   "title": "Find middle C",
+   "text": "Look at the black keys. They come in groups of two and three. C is the white key just left of a group of two. Middle C is the C nearest the middle of your keyboard. On your Yamaha it is the third C from the left.",
+   "another": "Find two black keys side by side, near the middle. Put a finger on the left one, then slide down and left onto the white key. That is C.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "see",
+   "title": "Your right hand",
+   "text": "Fingers have numbers. Thumb is 1, index finger is 2, middle finger is 3, ring finger is 4, little finger is 5. Rest your thumb on middle C. Your next two fingers sit on D and E.",
+   "another": "Lay your right hand on the keys as if it is resting on a ball, fingers curved. One finger per key, starting with the thumb on C.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Listen",
+   "text": "Press Hear it and watch the keys. The sound goes down: E, then D, then C. Lower sounds are to the left.",
+   "another": "Think of stairs. E is the top step, D is the middle one, C is the bottom.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try it",
+   "text": "Play each marked key with the finger shown. Take as long as you like.",
+   "another": "Say the finger number out loud as you press: three, two, one.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "Play it",
+   "text": "Now without the marks. Play E, D, C.",
+   "another": "Start with your middle finger, then walk down one key at a time.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    }
+   ]
+  }
+ ]
+}
