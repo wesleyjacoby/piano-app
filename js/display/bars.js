@@ -22,20 +22,26 @@ export function createBars(canvas, song, player, onKey) {
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
     shown += (player.beat - shown) * 0.15;
     const hit = H - KH, ppb = 70, css = getComputedStyle(document.documentElement);
-    g.textAlign = 'center'; g.font = '18px system-ui';
+    const colour = name => css.getPropertyValue(name), serif = colour('--serif');
+    g.textAlign = 'center';
+    // A thin line at each C, so octaves are easy to find.
+    g.fillStyle = colour('--line');
+    for (const k of whites) if (k % 12 === 0 && k !== lo) g.fillRect(rect(k).x, 0, 1, hit);
+    g.font = `600 20px ${serif}`;
     for (const n of song.notes) {
       const bottom = hit - (n.t - shown) * ppb, h = n.d * ppb - 6, r = rect(n.p);
       if (bottom <= 0 || bottom - h >= hit) continue;
-      g.fillStyle = css.getPropertyValue(n.h === 'L' ? '--left' : '--right');
-      g.fillRect(r.x + 4, bottom - h, r.w - 8, Math.min(h, hit - (bottom - h)));
+      g.fillStyle = colour(n.h === 'L' ? '--left' : '--right');
+      g.beginPath(); g.roundRect(r.x + 4, bottom - h, r.w - 8, Math.min(h, hit - (bottom - h)), 3); g.fill();
       g.fillStyle = '#fff';
       g.fillText(NAMES[n.p % 12] + (n.f ? ` ${n.f}` : ''), r.x + r.w / 2, Math.min(bottom, hit) - 8);
     }
     for (const m of [...keys.filter(isWhite), ...keys.filter(k => !isWhite(k))]) {
       const r = rect(m);
-      g.fillStyle = isWhite(m) ? '#fff' : '#16181D'; g.fillRect(r.x, hit, r.w, r.h);
-      g.strokeStyle = '#8A8E96'; g.strokeRect(r.x, hit, r.w, r.h);
-      if (m % 12 === 0) { g.fillStyle = '#5C6068'; g.fillText(`C${m / 12 - 1}`, r.x + r.w / 2, H - 10); }
+      g.fillStyle = colour(isWhite(m) ? '--paper' : '--ink');
+      g.strokeStyle = colour('--edge');
+      g.beginPath(); g.roundRect(r.x, hit, r.w, r.h, [0, 0, 4, 4]); g.fill(); g.stroke();
+      if (m % 12 === 0) { g.fillStyle = colour('--muted'); g.font = `16px ${serif}`; g.fillText(`C${m / 12 - 1}`, r.x + r.w / 2, H - 10); }
     }
     frame = requestAnimationFrame(draw);
   }

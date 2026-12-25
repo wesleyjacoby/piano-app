@@ -2,6 +2,7 @@ import { loadLibrary, validate } from './songs.js';
 import { importFile } from './import/index.js';
 import * as progress from './progress.js';
 import { playScreen } from './play.js';
+import { THEMES, theme, setTheme, apply } from './theme.js';
 
 const app = document.getElementById('app');
 let songs = [], player = null, cleanup = null;
@@ -16,7 +17,7 @@ function show(...nodes) { cleanup?.(); cleanup = null; app.replaceChildren(...no
 
 function profiles() {
   const name = el('input', { placeholder: 'New player name', maxLength: 20 });
-  show(el('h1', { textContent: "Who's playing?" }),
+  show(el('header', { className: 'row' }, el('h1', { textContent: "Who's playing?" })),
     el('div', { className: 'row' }, ...progress.players().map(p =>
       el('button', { textContent: p, onclick: () => { player = p; home(); } }))),
     el('div', { className: 'row' }, name, el('button', { textContent: 'Add player', onclick: () => {
@@ -33,18 +34,33 @@ function home(message = '') {
       home(`Added “${song.title}” for this session.`);
     } catch (e) { home(`Could not import: ${e.message}`); }
   } });
-  show(el('div', { className: 'row' }, el('h1', { textContent: `Hello, ${player}` }),
+  show(el('header', { className: 'row' }, el('h1', { textContent: `Hello, ${player}` }),
       el('label', { className: 'file' }, '+ Import song', file),
       el('button', { textContent: 'Switch player', onclick: profiles })),
     el('p', { className: 'muted', textContent: message }),
-    ...[...songs].sort((a, b) => a.level - b.level).map(song => {
+    el('div', { className: 'songs' }, ...[...songs].sort((a, b) => a.level - b.level).map(song => {
       const best = progress.best(player, song.id);
-      return el('button', { className: 'card', onclick: () => { show(); cleanup = playScreen(app, song, player, home); } },
-        el('span', { textContent: `${song.title}` }),
+      return el('button', { className: 'song', onclick: () => { show(); cleanup = playScreen(app, song, player, home); } },
+        el('span', { className: 'title', textContent: song.title }),
         el('span', { className: 'muted', textContent: `Level ${song.level}${best === null ? '' : ` · best: ${best} wrong`}` }));
-    }));
+    })),
+    colourPicker());
 }
 
+function colourPicker() {
+  const buttons = THEMES.map(t => {
+    const swatch = el('span', { className: 'swatch' });
+    swatch.style.background = t.swatch;
+    const b = el('button', { onclick: () => { setTheme(t.id); mark(); } }, swatch, t.name);
+    b.dataset.id = t.id;
+    return b;
+  });
+  const mark = () => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === theme())));
+  mark();
+  return el('section', {}, el('h2', { textContent: 'Colours' }), el('div', { className: 'row themes' }, ...buttons));
+}
+
+apply();
 songs = await loadLibrary();
 profiles();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

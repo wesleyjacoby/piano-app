@@ -19,18 +19,19 @@ export function playScreen(root, song, who, back) {
   const bars = createBars(canvas, song, player, midi => { if (!mic) tone(midi); player.press(midi, 'touch'); });
   const midiStop = startMidi(m => player.press(m, 'midi'), name => { status.textContent = `MIDI connected: ${name}`; });
   const stopDemo = () => { demo.forEach(o => { try { o.stop(); } catch {} }); demo = []; };
-  const micButton = el('button', { textContent: 'Start listening', onclick: async () => {
+  const micButton = el('button', { className: 'primary', textContent: 'Start listening', onclick: async () => {
     if (mic) { mic(); mic = null; micButton.textContent = 'Start listening'; return; }
     stopDemo();
     try { mic = await startMic(m => player.press(m, 'mic')); micButton.textContent = 'Stop listening'; status.textContent = 'Listening. With the mic, only the right hand is checked.'; }
     catch { status.textContent = 'Microphone unavailable. Try Safari, over https.'; }
   } });
-  root.append(el('div', { className: 'row' }, el('h1', { textContent: song.title }), micButton,
+  root.append(el('header', { className: 'row practice' },
+    el('button', { textContent: 'Exit', onclick: () => back() }),
+    el('h1', { textContent: song.title }), status, micButton,
     el('button', { textContent: 'Hear it', onclick: () => {
       if (mic) { status.textContent = 'Stop listening first, or the app hears itself.'; return; }
       stopDemo(); demo = song.notes.map(n => tone(n.p, n.t * 60 / song.bpm, n.d * 60 / song.bpm));
     } }),
-    el('button', { textContent: 'Start over', onclick: () => { stopDemo(); player.reset(); } }),
-    el('button', { textContent: 'Exit', onclick: () => back() })), status, canvas);
+    el('button', { textContent: 'Start over', onclick: () => { stopDemo(); player.reset(); } })), canvas);
   return () => { stopDemo(); mic?.(); midiStop(); bars.stop(); };
 }
