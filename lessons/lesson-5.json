@@ -1,0 +1,235 @@
+{
+ "id": "lesson-5",
+ "title": "F and G",
+ "summary": "Your last two fingers",
+ "steps": [
+  {
+   "kind": "see",
+   "title": "Two new keys",
+   "text": "F and G are the next white keys to the right of E. Your ring finger (4) rests on F and your little finger (5) on G. F sits in the lowest space of the stave, and G on the second line.",
+   "another": "F is just left of the group of three black keys. Now every finger of your right hand has its own key.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Listen",
+   "text": "Five notes going up, one key and one finger at a time.",
+   "another": "Each note sits one step higher on the stave: line, space, line, space.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 4,
+     "f": 5
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Walk up",
+   "text": "Keep your thumb on C and let each finger press its own key. Your little finger is weaker, so give it time.",
+   "another": "Say the finger numbers: one, two, three, four, five.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 4,
+     "f": 5
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Walk down",
+   "text": "Start on your little finger and come back to your thumb.",
+   "another": "Five, four, three, two, then stay on one.",
+   "notes": [
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Skip a key",
+   "text": "From C to E to G you miss a key each time. On the stave these jump from line to line.",
+   "another": "Thumb, middle, little finger. The other two rest lightly on their keys.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "A short tune",
+   "text": "A small tune written for this lesson. Read each note before you play it.",
+   "another": "See whether the next note goes up, down or stays, then how far.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 2,
+     "f": 5
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  }
+ ]
+}

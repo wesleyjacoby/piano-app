@@ -1,0 +1,272 @@
+{
+ "id": "lesson-7",
+ "title": "Dotted notes",
+ "summary": "A beat and a half",
+ "song": "ode-to-joy",
+ "count": true,
+ "steps": [
+  {
+   "kind": "see",
+   "title": "What a dot does",
+   "text": "A dot after a note makes it half as long again. A one-beat note with a dot lasts one and a half beats. The quaver after it fills the other half of the second beat.",
+   "another": "Count \"1 and 2\". Play E on 1, keep holding through \"and 2\", then play D on the next \"and\".",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1.5,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Listen",
+   "text": "This is the end of the first line of Ode to Joy, by Beethoven. Press Hear it and listen for the long E and the quick D.",
+   "another": "It sounds like: looooong, short, long.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 64,
+     "d": 1.5,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try the dotted bar",
+   "text": "Hold E a little longer than feels natural, then slip in D just before beat 3.",
+   "another": "Say \"1 and 2, and, 3, 4\".",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1.5,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Bars 1 and 2",
+   "text": "No new rhythm here: one note on each beat, using all the keys you know.",
+   "another": "Up from E to G, then walk back down to D.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Bars 3 and 4",
+   "text": "Up from C, then the dotted bar you practised.",
+   "another": "Thumb twice, then index, middle, and the long middle again.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 64,
+     "d": 1.5,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "The first line",
+   "text": "Play all four bars without the marks.",
+   "another": "It helps to hum it. Keep your count steady into the last bar.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 67,
+     "d": 1,
+     "f": 5
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 64,
+     "d": 1.5,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 0.5,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  }
+ ]
+}

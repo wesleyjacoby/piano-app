@@ -1,0 +1,205 @@
+{
+ "id": "lesson-6",
+ "title": "Rests",
+ "summary": "Counting the silences",
+ "song": "saints",
+ "count": true,
+ "steps": [
+  {
+   "kind": "see",
+   "title": "A rest is counted silence",
+   "text": "The zigzag sign is a rest. This one lasts one beat. You count it, but you do not play: lift your finger off the key.",
+   "another": "Music needs gaps, as speech needs breaths. The rest tells you exactly how long the gap is.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "rest": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "rest": 1
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Listen to the start",
+   "text": "When the Saints Go Marching In begins with a rest. Count \"1\" silently, then C, E, F, and hold G for four.",
+   "another": "Say: (shh), oh, when, the, saints.",
+   "notes": [
+    {
+     "rest": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 4,
+     "f": 5
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bars 1 and 2",
+   "text": "Count the rest yourself: the app waits for you and cannot time it. Then play C, E, F and hold G.",
+   "another": "Tap your knee for beat 1, then play on 2, 3 and 4.",
+   "notes": [
+    {
+     "rest": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 4,
+     "f": 5
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bars 5 and 6",
+   "text": "It starts the same way, then G and E get two beats each.",
+   "another": "Oh, when, the, saints, go, march.",
+   "notes": [
+    {
+     "rest": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 2,
+     "f": 5
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bars 7 and 8",
+   "text": "Two beats on C, two on E, then D for four.",
+   "another": "In, two, D for the whole bar.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 4,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "Join them",
+   "text": "Play bars 5 to 8 without the marks.",
+   "another": "Read one line at a time. The second line has no rest.",
+   "notes": [
+    {
+     "rest": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 65,
+     "d": 1,
+     "f": 4
+    },
+    {
+     "p": 67,
+     "d": 2,
+     "f": 5
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 60,
+     "d": 2,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 4,
+     "f": 2
+    }
+   ]
+  }
+ ]
+}

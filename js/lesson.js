@@ -14,18 +14,37 @@ export async function loadLessons() {
   const ids = await (await fetch('lessons/index.json')).json();
   return Promise.all(ids.map(async id => (await fetch(`lessons/${id}.json`)).json()));
 }
-// Gives each note its place in time, so the stave can draw it.
-export const timed = notes => {
+// Gives each note its place in time, so the stave can draw it. A { rest } entry is silence.
+export const timed = entries => {
   let t = 0;
-  return { notes: notes.map(n => { const note = { ...n, t, h: 'R' }; t += n.d; return note; }) };
+  const notes = [];
+  for (const n of entries) {
+    if (!n.rest) notes.push({ ...n, t, h: 'R' });
+    t += n.rest ?? n.d;
+  }
+  return { notes, length: t };
 };
+
+// Longer music is written two bars to a line.
+function music(notes, length, current, options) {
+  const lines = length > 8 ? Array.from({ length: Math.ceil(length / 8) }, (_, i) => notes.filter(n => Math.floor(n.t / 8) === i)) : [notes];
+  const slots = Math.max(...lines.map(l => l.length));
+  let before = 0;
+  const staves = lines.map(l => {
+    const stave = stavePreview({ notes: l }, { ...options, beats: Infinity, slots, current: current - before });
+    before += l.length;
+    return stave;
+  });
+  return el('div', { className: lines.length > 1 ? 'music two' : 'music' }, ...staves);
+}
 
 export function lessonScreen(root, lesson, { back, done }) {
   let index = 0, mic = null, listening = false, timers = [], sounds = [], stopped = false;
   let at = 0, misses = 0, simpler = false, say = '', lit = null;
   const step = () => lesson.steps[index];
+  const notes = () => timed(step().notes).notes;
   const playing = () => step().kind === 'try' || step().kind === 'play';
-  const complete = () => !playing() || at >= step().notes.length;
+  const complete = () => !playing() || at >= notes().length;
 
   const screen = el('div', { className: 'split lesson' });
   root.append(screen);
@@ -40,20 +59,19 @@ export function lessonScreen(root, lesson, { back, done }) {
 
   function press(midi) {
     if (!playing() || complete()) return;
-    if (midi !== step().notes[at].p) { misses++; say = 'Not that one. Try again.'; render(); return; }
+    if (midi !== notes()[at].p) { misses++; say = 'Not that one. Try again.'; render(); return; }
     at++; misses = 0; say = 'Good.';
     render();
   }
 
   function hear() {
     stopMic(); quiet();
-    let when = 0;
-    step().notes.forEach((n, i) => {
+    notes().forEach((n, i) => {
+      const when = n.t * SPEED;
       sounds.push(tone(n.p, when, n.d * SPEED));
       timers.push(setTimeout(() => { lit = i; render(); }, when * 1000));
-      when += n.d * SPEED;
     });
-    timers.push(setTimeout(() => { lit = null; render(); }, when * 1000));
+    timers.push(setTimeout(() => { lit = null; render(); }, timed(step().notes).length * SPEED * 1000));
   }
 
   async function toggleMic() {
@@ -77,15 +95,17 @@ export function lessonScreen(root, lesson, { back, done }) {
 
   // In words, so the instruction never relies on colour.
   function prompt() {
-    const s = step();
+    const s = step(), all = notes();
     if (playing()) {
       if (complete()) return 'Well done. That is all of them.';
-      const n = s.notes[at], help = s.kind === 'try' || misses >= 2;
-      const ask = help ? `Play ${noteName(n.p)} with your ${FINGERS[n.f]} (finger ${n.f})` : `Play note ${at + 1} of ${s.notes.length}`;
-      return say && say !== 'Good.' ? `${say} ${ask}` : ask;
+      const n = all[at], help = s.kind === 'try' || misses >= 2;
+      const ask = help ? `Play ${noteName(n.p)} with your ${FINGERS[n.f]} (finger ${n.f})` : `Play note ${at + 1} of ${all.length}`;
+      const gap = n.t - (at ? all[at - 1].t + all[at - 1].d : 0);
+      const text = gap > 0 ? `Rest for ${gap} ${gap === 1 ? 'beat' : 'beats'}, then ${ask[0].toLowerCase()}${ask.slice(1)}` : ask;
+      return say && say !== 'Good.' ? `${say} ${text}` : text;
     }
-    if (lit !== null) return `${noteName(s.notes[lit].p)}, finger ${s.notes[lit].f}`;
-    return s.notes.map(n => noteName(n.p)).join(', ');
+    if (lit !== null) return `${noteName(all[lit].p)}, finger ${all[lit].f}`;
+    return s.notes.map(n => n.rest ? 'rest' : noteName(n.p)).join(', ');
   }
 
   function keyboard(marked) {
@@ -107,11 +127,11 @@ export function lessonScreen(root, lesson, { back, done }) {
 
   function render() {
     if (stopped) return;
-    const s = step(), last = index === lesson.steps.length - 1;
+    const s = step(), all = notes(), last = index === lesson.steps.length - 1;
     const current = playing() ? (complete() ? -1 : at) : lit ?? -1;
-    const marked = s.kind === 'play' ? (misses >= 2 && !complete() ? [s.notes[at]] : [])
-      : s.kind === 'try' ? (complete() ? [] : [s.notes[at]])
-      : lit !== null ? [s.notes[lit]] : s.kind === 'see' ? s.notes : [];
+    const marked = s.kind === 'play' ? (misses >= 2 && !complete() ? [all[at]] : [])
+      : s.kind === 'try' ? (complete() ? [] : [all[at]])
+      : lit !== null ? [all[lit]] : s.kind === 'see' ? all : [];
     const focused = document.activeElement?.ariaLabel ?? document.activeElement?.textContent;
     screen.replaceChildren(
       el('section', { className: 'panel' },
@@ -128,7 +148,7 @@ export function lessonScreen(root, lesson, { back, done }) {
             last ? 'Finish lesson' : 'Next', icon('next')))),
       el('section', { className: 'side' },
         el('p', { className: 'say', role: 'status', textContent: prompt() }),
-        el('div', { className: 'music' }, stavePreview(timed(s.notes), { beats: Infinity, current, bars: true, letters: s.kind !== 'play', counts: lesson.count, align: 'xMidYMid' })),
+        music(all, timed(s.notes).length, current, { bars: true, letters: s.kind !== 'play', counts: lesson.count, align: 'xMidYMid' }),
         keyboard(marked),
         el('div', { className: 'tools' },
           s.kind === 'hear' || s.kind === 'see' ? el('button', { onclick: hear }, 'Hear it') : null,

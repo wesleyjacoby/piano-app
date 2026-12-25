@@ -50,18 +50,22 @@ input{font-weight:400;color:var(--ink);min-width:0}
 .stave svg{display:block;width:100%;max-height:200px;overflow:visible;font-family:Sora,system-ui,sans-serif}
 
 /* Lessons */
+.split.lesson{grid-template-columns:2fr 3fr}
 .lesson .panel{gap:18px}
 .lesson h1{font-size:clamp(34px,4.6vw,54px)}
 .lesson .sub{font-size:20px}
 .another{align-self:flex-start;flex:none}
 .lesson .foot button{flex:none}
 .go:disabled{opacity:.45;cursor:default;transform:none}
-.lesson .side{gap:20px;justify-content:center;padding-inline:36px}
+.lesson .side{gap:14px;padding-block:24px;justify-content:safe center;padding-inline:36px}
 .say{min-height:60px;font-size:24px;font-weight:600;text-align:center;text-wrap:balance}
+.music{display:flex;flex-direction:column;flex:none;gap:4px}
+.music.two svg{max-height:23vh}
+.music.two~.keys{height:clamp(140px,22vh,210px)}
 .music svg{display:block;width:100%;max-height:220px;font-family:Sora,system-ui,sans-serif}
 .music .glow{fill:var(--key-on)}
 .music .now{color:var(--right)}
-.keys{position:relative;flex:none;height:230px}
+.keys{position:relative;flex:none;height:clamp(160px,28vh,230px)}
 .keys .key{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-height:0;padding:0 0 10px;border:1px solid var(--key-edge);border-radius:0 0 8px 8px;transition:none}
 .keys .key:active{transform:none;background:var(--key-on)}
 .keys .white{width:calc(100% / 7);height:100%;background:#fff;color:var(--ink)}

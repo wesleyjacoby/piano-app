@@ -1,0 +1,202 @@
+{
+ "id": "lesson-4",
+ "title": "Four beats",
+ "summary": "A note you hold for four",
+ "song": "au-clair",
+ "count": true,
+ "steps": [
+  {
+   "kind": "see",
+   "title": "The longest note so far",
+   "text": "A hollow note with no stem lasts four beats, a whole bar. It is called a semibreve, or whole note. Press the key and keep it down while you count 1, 2, 3, 4.",
+   "another": "Filled with a stem is one. Hollow with a stem is two. Hollow with no stem is four.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "hear",
+   "title": "Listen to Au Clair de la Lune",
+   "text": "This French song starts with three Cs and a D. Press Hear it and count the beats written under the letters.",
+   "another": "Listen for the two long notes in bar 2. Each lasts twice as long as the ones before.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bar 1",
+   "text": "Three Cs with your thumb, then D with your index finger. Let each C sound separately.",
+   "another": "Count 1, 2, 3, 4, one note on each number.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bar 2",
+   "text": "E and D, two beats each. Hold each one while you count two.",
+   "another": "E, two. D, two.",
+   "notes": [
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    }
+   ]
+  },
+  {
+   "kind": "try",
+   "title": "Try bars 3 and 4",
+   "text": "The last C is the long one. Keep it down for all four counts.",
+   "another": "C, E, D, D, then stay on C.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "title": "Join them",
+   "text": "Play all four bars without the marks. The music is now on two lines: read the top one first.",
+   "another": "Take one bar at a time. Look ahead to the next bar while you hold a long note.",
+   "notes": [
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 64,
+     "d": 2,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 2,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 1,
+     "f": 1
+    },
+    {
+     "p": 64,
+     "d": 1,
+     "f": 3
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 62,
+     "d": 1,
+     "f": 2
+    },
+    {
+     "p": 60,
+     "d": 4,
+     "f": 1
+    }
+   ]
+  }
+ ]
+}
