@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+
+# kept local only (personal notes and reference material)
+CLAUDE.md
+reference/
