@@ -5,6 +5,11 @@ export function createPlayer(song, on) {
   let i = 0, wrong = 0, held = new Set();
   return {
     get beat() { return i < steps.length ? steps[i].t : Math.max(...song.notes.map(n => n.t + n.d)); },
+    // The notes to play now. The mic skips steps that are left hand only.
+    next(source) {
+      const mine = n => source !== 'mic' || n.h === 'R';
+      return steps.slice(i).find(s => s.notes.some(mine))?.notes.filter(mine) ?? [];
+    },
     reset() { i = 0; wrong = 0; held = new Set(); },
     press(midi, source) {
       // The mic hears one note at a time, so it only checks the right hand.
